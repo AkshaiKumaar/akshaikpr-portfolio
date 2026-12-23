@@ -9,7 +9,7 @@ try {
   document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=lavender1">
+<link rel="stylesheet" href="style.css?v=lavender2">
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
@@ -27,8 +27,8 @@ try {
 <div class="copy"><div class="label"><i></i>Erode, Tamil Nadu, India</div>
 <h1>I build software<br>for the way<br><span>schools work.</span></h1>
 <p>I’m <b>Akshai Kumaar KPR</b>, a PHP developer and technical project coordinator. I build school and business systems, from online registration to fees, exams and inventory.</p>
-<div class="actions"><a class="primary" href="#work">Explore projects <b>↘</b></a>
-<a class="resume" href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume <b>↓</b></a></div>
+<div class="actions"><a class="primary" href="#work">Explore projects</a>
+<a class="resume" href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume</a></div>
 </div>
 <div class="portrait">
 <div class="photo"><img src="portrait-lavender.png" alt="Akshai Kumaar KPR" width="1070" height="1470"></div>
@@ -123,11 +123,11 @@ try {
         <div class="label">04 / Contact</div>
         <h2>Let’s talk.</h2>
         <p>Have a role or project in mind? Tell me a little about it and I’ll get back to you by email.</p>
-        <a class="email" href="mailto:kprakshai@gmail.com">kprakshai@gmail.com ↗</a>
+        <a class="email" href="mailto:kprakshai@gmail.com">kprakshai@gmail.com</a>
         <div class="actions">
-          <a href="https://github.com/AkshaiKumaar">GitHub ↗</a>
-          <a href="https://www.linkedin.com/in/akshai-kumaar-kpr-3b567420a/">LinkedIn ↗</a>
-          <a href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume ↓</a>
+          <a href="https://github.com/AkshaiKumaar">GitHub</a>
+          <a href="https://www.linkedin.com/in/akshai-kumaar-kpr-3b567420a/">LinkedIn</a>
+          <a href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume</a>
         </div>
         <div class="location">Erode, Tamil Nadu, India · IST (UTC+5:30)</div>
       </div>
@@ -139,12 +139,12 @@ try {
         <label>Contact number <span>(optional)</span><input type="tel" name="phone" autocomplete="tel" maxlength="25" pattern="[+0-9\s\(\).\-]{7,25}" title="Enter a phone number including the area or country code"></label>
         <label>Subject <span>(optional)</span><input name="subject" maxlength="120"></label>
         <label class="wide">Message<textarea name="message" required maxlength="4000" rows="5" placeholder="What would you like to discuss?"></textarea></label>
-        <div class="wide send"><button class="primary" type="submit">Send message ↗</button><small>Via <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a></small></div>
-        <div class="wide" id="draft" hidden><a href="mailto:kprakshai@gmail.com">Open this message in your email app ↗</a></div>
+        <div class="wide send"><button class="primary" type="submit">Send message</button><small>Via <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a></small></div>
+        <div class="wide" id="draft" hidden><a href="mailto:kprakshai@gmail.com">Open this message in your email app</a></div>
         <div class="wide" id="result" role="status" aria-live="polite"></div>
       </form>
     </div>
-    <div class="footline"><span>Akshai Kumaar KPR</span><a href="#home">Back to top ↑</a></div>
+    <div class="footline"><span>Akshai Kumaar KPR</span><a href="#home">Back to top</a></div>
   </div>
 </footer>
 <script>
@@ -220,7 +220,7 @@ form.addEventListener('submit', async event => {
   } finally {
     clearTimeout(notice)
     clearTimeout(timer)
-    submitButton.textContent = 'Send message ↗'
+    submitButton.textContent = 'Send message'
     submitButton.disabled = false
   }
 })
@@ -242,7 +242,7 @@ showcase.append(picker,panel)
 work.append(showcase)
 const buttons = projects.map((article,i) => {
   const button = document.createElement('button')
-  button.innerHTML = '<small>0'+(i+1)+'</small>'+article.querySelector('h3').textContent+'<span aria-hidden="true">↗</span>'
+  button.innerHTML = '<small>0'+(i+1)+'</small>'+article.querySelector('h3').textContent
   button.setAttribute('aria-controls',panel.id)
   picker.append(button)
   panel.append(article)

@@ -33,7 +33,6 @@ b{color:var(--ink)}
 .actions{flex-wrap:wrap;gap:16px;margin-top:32px;font-size:15px;font-weight:600}
 .primary,.resume{padding:15px 22px;border-radius:9px;border:1px solid var(--ink)}
 .primary{background:var(--ink);color:var(--paper);box-shadow:5px 5px var(--glow)}
-.actions b{margin-left:14px;color:inherit}
 .primary:hover,.resume:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
 .portrait{position:relative;width:78%;justify-self:center;isolation:isolate}
 .portrait:before{content:'';position:absolute;width:124%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--accent) 45%,transparent);border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
@@ -53,13 +52,15 @@ h3{font-size:clamp(23px,2.3vw,32px);line-height:1.15;margin:0 0 10px;letter-spac
 .picker{position:relative}
 .picker button{padding:21px 14px;text-align:left;border-bottom:1px solid var(--rule);gap:14px;width:100%;font-weight:600}
 .picker small,article small,.row small{color:var(--accent)}
-.picker span{margin-left:auto}
 .picker button:hover{background:var(--surface)}
 .picker [aria-pressed=true],.picker [aria-pressed=true]:hover{background:var(--accent);border-radius:10px;color:var(--paper)}
 .picker [aria-pressed=true] *{color:inherit}
 #project-details{background:linear-gradient(135deg,var(--surface) 50%,color-mix(in srgb,var(--surface) 60%,var(--glow)));border:1px solid var(--rule);border-radius:22px;padding:clamp(24px,3vw,48px)}
 article h3{font-size:clamp(32px,3.5vw,50px);margin:18px 0}
-summary{cursor:pointer;font-weight:bold}
+summary{cursor:pointer;font-weight:bold;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:1.25em;color:var(--accent)}
+details[open]>summary::before{content:"−"}
 article ul{padding-left:18px}
 .row{display:grid;grid-template-columns:32% 1fr;align-items:baseline;border-top:1px solid var(--rule);padding:28px 0}
 #experience .row>div{position:relative;border-left:2px solid var(--rule);padding-left:34px}
@@ -87,7 +88,6 @@ nav{height:66px;gap:12px}
 .intro{padding:38px 0 54px}
 h1{font-size:min(12vw,78px);margin:24px 0}
 .copy p{max-width:100%}
-.actions b{margin-left:4px}
 .portrait{width:min(78%,360px);margin:48px auto 0}
 .badge{padding:10px 14px;font-size:10px}
 .badge strong{font-size:38px}
@@ -99,7 +99,6 @@ h2{margin-bottom:26px}
 .row small{display:block;margin-bottom:16px}
 .picker{display:flex;gap:8px;overflow:auto;margin-bottom:14px;padding-bottom:8px}
 .picker button{flex:none;width:auto;padding:14px 16px;border-radius:10px;border:1px solid var(--rule)}
-.picker button span{display:none}
 }
 /* Contact */
 .contact-grid{display:grid;grid-template-columns:42% 1fr;gap:6%}
