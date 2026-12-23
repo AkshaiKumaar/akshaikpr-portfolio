@@ -1,11 +1,16 @@
-:root{--ink:#102f2b;--paper:#faf8ef;--accent:#df481e;--rule:#bdc7ba}
+:root{
+  color-scheme:dark;
+  --paper:#0c121c;--ink:#f4f6fa;--muted:#b5c2d3;--accent:#ff996e;
+  --rule:#2d3949;--action:var(--accent);--hover:#ffc2a3;--stamp:#191615;
+}
+:root[data-theme="light"]{color-scheme:light;--muted:#435954;--action:var(--ink);--hover:#b23915;--stamp:white;--ink:#102f2b;--paper:#faf8ef;--accent:#df481e;--rule:#bdc7ba}
 *{box-sizing:border-box}
 html{scroll-padding-top:80px}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 Arial,sans-serif}
 .wrap{width:min(86%,1160px);margin:auto}
 a{color:inherit;text-decoration:none}
-a:hover,summary:hover{color:#b23915}
+a:hover,summary:hover{color:var(--hover)}
 header{position:sticky;top:0;background:var(--paper);z-index:3}
 nav,#links,.actions{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:bold}
 nav{height:82px;justify-content:space-between;border-bottom:1px solid var(--rule)}
@@ -21,17 +26,18 @@ h1{font-size:clamp(60px,8.1vw,110px);line-height:.95;letter-spacing:-.077em;marg
 h2{font-size:clamp(40px,5vw,74px);letter-spacing:-.06em;line-height:1.1;margin:18px 0 42px}
 .hero h2{font-size:clamp(22px,2.3vw,32px);letter-spacing:-.04em;margin:0;line-height:1.18}
 em{font-family:Georgia,serif}
-p{max-width:490px;color:#435954;margin:18px 0 26px;font-size:17px}
-.primary{background:var(--ink);color:white;border-radius:40px;padding:14px 23px}
-.primary:hover{background:#b23915;color:white}
+p{max-width:490px;color:var(--muted);margin:18px 0 26px;font-size:17px}
+.primary{background:var(--action);color:var(--paper);border-radius:40px;padding:14px 23px}
+.primary:hover{background:var(--hover);color:var(--paper)}
 b{margin-left:12px}
 .line,.email{border-bottom:1px solid}
 .portrait{position:relative;width:81%;justify-self:center}
 img,.portrait:before{border-radius:50% 50% 3px 3px / 40% 40% 3px 3px}
 img{display:block;width:100%;height:auto}
 .portrait:before{content:'';position:absolute;inset:-13px 12px 13px -13px;border:1px solid var(--ink);z-index:-1}
-svg{position:absolute;width:31%;bottom:8%;left:-15%;transform:rotate(-22deg)}
-text{fill:white;font:bold 11px Arial;letter-spacing:2px}
+.portrait svg{position:absolute;width:31%;bottom:8%;left:-15%;transform:rotate(-22deg)}
+.portrait svg>path{stroke:var(--stamp)}
+text{fill:var(--stamp);font:bold 11px Arial;letter-spacing:2px}
 .stats{display:grid;grid-template-columns:1fr 1.4fr 1.2fr 1fr;border-block:1px solid var(--rule);padding:32px 0;font-size:14px}
 .stats div+div{border-left:1px solid var(--rule);padding-left:3vw}
 strong{display:block;font-size:clamp(34px,3.6vw,52px);letter-spacing:-.06em;line-height:1.2}
@@ -46,17 +52,29 @@ article b{margin:0;color:var(--ink)}
 article small{padding-right:20px}
 summary{cursor:pointer;font-weight:bold;padding:8px 0}
 details[open]{border-left:3px solid var(--accent);padding-left:18px;margin-top:8px}
-details ul{padding-left:20px;max-width:640px;color:#435954;margin:6px 0}
+details ul{padding-left:20px;max-width:640px;color:var(--muted);margin:6px 0}
 details li+li{margin-top:8px}
 h3{font-size:24px;letter-spacing:-.045em;line-height:1.3}
-footer{background:var(--ink);color:var(--paper)}
+footer{background:#141e2d}
+[data-theme="light"] footer{background:var(--ink);color:var(--paper)}
 footer h2{margin-bottom:16px}
 footer a:hover{color:#ffbb88}
 .email{font-size:clamp(21px,3vw,36px)}
 footer .actions{margin-top:54px;flex-wrap:wrap}
+#theme{display:grid;place-items:center;border-radius:50%;border:1px solid var(--rule);background:transparent;color:var(--ink);width:42px;height:42px;cursor:pointer}
+#theme:hover{border-color:var(--accent);color:var(--accent)}
+#theme .moon,[data-theme="light"] #theme .sun{display:none}
+[data-theme="light"] #theme .moon{display:block}
+#links{margin-inline:auto}
+:root:not([data-theme="light"]) .portrait:before{border-color:var(--accent)}
+:root:not([data-theme="light"]) .portrait{box-shadow:0 0 95px #436ba32b;border-radius:50% 50% 3px 3px}
+:root:not([data-theme="light"]) :is(section .label,summary){color:var(--accent)}
+:root:not([data-theme="light"]) summary:hover{text-decoration:underline}
+@media(max-width:900px){nav,#links{gap:16px}}
 @media(max-width:760px){
 .wrap{width:88%}
-nav{gap:12px;height:68px}
+nav{gap:8px;height:68px}
+.resume,#menu{padding:8px 11px}
 .resume{margin-left:auto}
 #menu{display:block}
 #links{display:none;position:absolute;top:68px;background:var(--paper);left:0;right:0;padding:26px;border-bottom:1px solid var(--rule)}

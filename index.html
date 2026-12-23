@@ -4,12 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akshai Kumaar KPR | PHP Developer & Technical Project Coordinator</title>
 <meta name="description" content="Explore Akshai Kumaar KPR’s work in Laravel, school ERP, inventory systems and technical project coordination.">
-<link rel="stylesheet" href="style.css">
+<script>
+try {
+  if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
+} catch {}
+</script>
+<link rel="stylesheet" href="style.css?v=night1">
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#home">AK<span>.</span></a>
 <div id="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 <a class="resume" href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Resume <span>↗</span></a>
+<button id="theme" type="button" aria-label="Switch to light mode">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    <path class="moon" d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/>
+  </svg>
+</button>
 <button id="menu" aria-controls="links" aria-expanded="false">Menu</button></nav></header>
 <main id="home">
 <div class="wrap hero">
@@ -18,7 +29,7 @@
 <h2>PHP Developer <em>&amp;</em><br> Technical Project Coordinator</h2>
 <p>I build software for schools and businesses, from the first conversation about requirements to the day a team ships a new feature.</p>
 <div class="actions"><a class="primary" href="#work">View projects <b>↘</b></a><a class="line" href="#contact">Get in touch ↗</a></div></div>
-<div class="portrait"><img src="akshai.jpg" alt="Akshai Kumaar KPR" width="314" height="400">
+<div class="portrait"><img src="akshai.jpg?v=2" alt="Akshai Kumaar KPR" width="1164" height="1600">
 <svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><circle cx="60" cy="60" r="59" fill="var(--accent)"/><text><textPath href="#circle" textLength="269">DEVELOPMENT • DELIVERY • </textPath></text><path d="M47 46L32 60L47 74M73 46L88 60L73 74M66 39L54 81" fill="none" stroke="white" stroke-width="5"/></svg>
 </div></div>
 <div class="wrap stats"><div><strong>~5</strong>Years of experience</div><div><strong>22,000</strong>Students served by ERP modules</div><div><strong>14</strong>Schools using Leap Admin</div><div><strong>4–6</strong>Developers mentored</div></div>
@@ -98,6 +109,19 @@
 <footer id="contact"><div class="wrap"><div class="label">04 / Contact</div><h2>Let’s talk.</h2><a class="email" href="mailto:kprakshai@gmail.com">kprakshai@gmail.com ↗</a>
 <div class="actions"><a href="https://github.com/AkshaiKumaar">GitHub ↗</a><a href="https://www.linkedin.com/in/akshai-kumaar-kpr-3b567420a/">LinkedIn ↗</a><a href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume ↓</a><a href="#home">Back to top ↑</a></div></div></footer>
 <script>
+const themeButton = document.querySelector('#theme')
+const root = document.documentElement
+function updateThemeLabel() {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light'
+  themeButton.title = 'Switch to ' + next + ' mode'
+  themeButton.setAttribute('aria-label', themeButton.title)
+}
+updateThemeLabel()
+themeButton.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
+  try { localStorage.setItem('portfolio-theme', root.dataset.theme) } catch {}
+  updateThemeLabel()
+}
 const menu=document.querySelector('#menu'),links=document.querySelector('#links')
 function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'}
 menu.onclick=()=>toggle(!links.classList.contains('open'))
