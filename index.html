@@ -180,10 +180,14 @@ form.addEventListener('submit', async event => {
   }
   updateDraft()
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 12000)
+  const notice = setTimeout(() => {
+    submitButton.textContent = 'Awaiting confirmation'
+    result.textContent = 'Confirmation can take about a minute. Please keep this tab open and avoid resending. You can still edit your draft.'
+  }, 3500)
+  const timer = setTimeout(() => controller.abort(), 95000)
   submitButton.disabled = true
   submitButton.textContent = 'Sending…'
-  result.textContent = 'Waiting for confirmation. You can keep editing your draft.'
+  result.textContent = 'Sending your message. Please keep this tab open.'
   try {
     const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method:'POST', headers:{Accept:'application/json'}, body:data, signal:controller.signal
@@ -203,8 +207,9 @@ form.addEventListener('submit', async event => {
       result.textContent = 'Thanks! Your message was submitted. I’ll reply by email.'
     }
   } catch {
-    result.textContent = 'No confirmation received. Your draft is still here. You can send it directly using the email link above or contact kprakshai@gmail.com.'
+    result.textContent = 'No confirmation received. Your message may still arrive. Your draft is saved on this page if you need to email me directly.'
   } finally {
+    clearTimeout(notice)
     clearTimeout(timer)
     submitButton.textContent = 'Send message ↗'
     submitButton.disabled = false
