@@ -9,7 +9,7 @@ try {
   document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=projects3">
+<link rel="stylesheet" href="style.css?v=projects4">
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
@@ -228,9 +228,32 @@ panel.setAttribute('aria-live','polite')
 panel.id = 'project-details'
 showcase.append(picker,panel)
 work.append(showcase)
+const icons = [
+  'M2 9l10-5 10 5-10 5z M6 11v6q6 4 12 0v-6 M22 9v7',
+  'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6',
+  'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+  'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+  'M15 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M5 20v-1a6.5 5 0 0 1 13 0v1 M18 5q5 3 0 6 M20 15q2 1 2 4',
+  'M14 2L4 14h7l-1 8 10-12h-7z'
+]
+const highlight = document.createElement('div')
+highlight.className = 'selection'
+picker.append(highlight)
+let selected = 0
+function alignHighlight() {
+  const button = buttons[selected]
+  highlight.style.transform = 'translate('+button.offsetLeft+'px,'+button.offsetTop+'px)'
+  highlight.style.width = button.offsetWidth+'px'
+  highlight.style.height = button.offsetHeight+'px'
+}
 const buttons = projects.map((article,i) => {
   const button = document.createElement('button')
-  button.innerHTML = '<small>0'+(i+1)+'</small>'+article.querySelector('h3').textContent
+  button.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'
+  button.append(article.querySelector('h3').textContent)
+  const count = document.createElement('div')
+  count.className = 'project-count'
+  count.textContent = String(i+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0')
+  article.prepend(count)
   button.setAttribute('aria-controls',panel.id)
   picker.append(button)
   panel.append(article)
@@ -239,6 +262,8 @@ const buttons = projects.map((article,i) => {
   return button
 })
 function selectProject(index){
+  selected = index
+  alignHighlight()
   projects.forEach((project,i)=>{
     project.inert = i !== index
     buttons[i].setAttribute('aria-pressed',i === index)
@@ -256,6 +281,9 @@ function selectProject(index){
   }
 }
 selectProject(0)
+const pickerSize = new ResizeObserver(alignHighlight)
+pickerSize.observe(picker)
+buttons.forEach(button => pickerSize.observe(button))
 const themeButton = document.querySelector('#theme')
 const root = document.documentElement
 function updateThemeLabel() {
