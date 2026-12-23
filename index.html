@@ -9,10 +9,10 @@ try {
   document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=projects4">
+<link rel="stylesheet" href="style.css?v=motion2">
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
+<header><div class="progress" aria-hidden="true"></div><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
 <div id="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 
 <button id="theme" type="button" aria-label="Switch to light mode">
@@ -40,50 +40,59 @@ try {
 <article>
   <small>HAL Simplify Solutions India</small>
   <h3>School ERP</h3>
-  <p>I built three modules for an existing school ERP serving <b>22,000 students</b>.</p>
-  <h4>Three ERP modules</h4>
+  <p>I designed and built three modules for a school ERP serving <b>22,000 students</b>. I integrated each one into the system school staff already used.</p>
+  <h4>What the modules handle</h4>
   <ul>
-    <li><b>Online Registration</b> brought student registration into the existing ERP.</li>
-    <li><b>Online Fee Calculator</b> let users calculate student fees online.</li>
-    <li><b>Student Discipline Management</b> gave staff a place to manage discipline records within the same system.</li>
+    <li><b>Online registration.</b> Students could submit their registration details online through the ERP.</li>
+    <li><b>Fee calculation.</b> The online calculator let users work out student fees within the same system.</li>
+    <li><b>Student discipline.</b> Staff could record and manage discipline information alongside other student records.</li>
   </ul>
 </article>
 <article>
   <small>HAL Simplify Solutions India</small>
   <h3>Exams &amp; fee management</h3>
-  <p>I worked with <b>10 existing clients</b> to understand how they managed exams and fees, then coordinated changes to those workflows.</p>
-  <h4>Development and performance</h4>
-  <p>I helped design, test and deploy Laravel modules using PHP, JavaScript and jQuery. I also restructured application code, optimized SQL queries and added caching.</p>
+  <p>I worked with <b>10 existing clients</b> to understand how they managed examinations and fees. I gathered their requirements and coordinated changes from design through deployment.</p>
+  <h4>Improving the existing system</h4>
+  <p>I helped build and test Laravel modules using PHP, JavaScript and jQuery. To improve response times, I restructured application code, optimized SQL queries and added caching.</p>
   <p>These changes contributed to a reported <b>30% improvement</b> in system speed and database responsiveness.</p>
 </article>
 <article>
   <small>KNR Tech Solutions</small>
   <h3>Leap Admin</h3>
-  <p>I led development of a school management system for <b>14 schools</b>. We delivered five modules, including online applications, fee management, examinations and report cards.</p>
-  <h4>Project delivery and mentoring</h4>
-  <p>I mapped school processes, identified gaps in the software and translated requirements into functional designs. I coordinated development, testing and deployment. This work addressed 65% of the project requirements.</p>
-  <p>I mentored <b>four to six developers</b> through code reviews, technical guidance and knowledge sharing.</p>
+  <p>I led development of a school management system for <b>14 schools</b>. We delivered five modules covering areas such as online applications, fee management, examinations and report cards.</p>
+  <h4>From school processes to software</h4>
+  <p>I mapped how staff handled these tasks, identified gaps in the application and turned requirements into functional designs. I coordinated development, testing and deployment. This work addressed 65% of the project requirements.</p>
+  <p>I also mentored <b>four to six developers</b> through code reviews and technical guidance.</p>
 </article>
 <article>
   <small>Nsure Reliable Power Solutions</small>
   <h3>RCCL-Stock &amp; NBL-Stock</h3>
-  <p>I developed and maintained two inventory applications for teams managing stock across <b>40 locations</b>.</p>
-  <h4>Inventory workflows</h4>
-  <p>Teams could record purchases and sales, allocate stock to locations and track transfers between them. I worked with product managers and designers to turn user requirements into interface and database changes.</p>
+  <p>I developed and maintained two inventory applications used across <b>40 locations</b>. The teams needed to track where stock was held and how it moved between locations.</p>
+  <h4>Tracking stock from purchase to sale</h4>
+  <ul>
+    <li><b>Purchases and sales.</b> Teams recorded incoming purchases and outgoing sales in the applications.</li>
+    <li><b>Allocation.</b> Staff assigned inventory to the locations where it was needed.</li>
+    <li><b>Transfers.</b> Teams tracked stock moving from one location to another separately from purchases and sales.</li>
+  </ul>
 </article>
 <article>
   <small>Nsure Reliable Power Solutions</small>
   <h3>HRMS-RCCL</h3>
-  <p>I built and maintained an HR system for <b>250 employees</b>, bringing staff records, attendance and work locations together.</p>
-  <h4>Employee and attendance tracking</h4>
-  <p>The system let HR staff maintain employee information, check attendance and see where employees were working. My role covered both the initial development and ongoing maintenance of these features.</p>
+  <p>I built and maintained an HR application for <b>250 employees</b>. It brought together the information HR staff needed to check attendance and see where people were working.</p>
+  <h4>How the HR team used it</h4>
+  <ul>
+    <li><b>Employee records.</b> Staff maintained each employee’s details in the application.</li>
+    <li><b>Attendance.</b> The team could check attendance against individual employee records.</li>
+    <li><b>Work locations.</b> Staff could look up where an employee was assigned while reviewing their attendance.</li>
+  </ul>
 </article>
 <article>
   <small>Nsure Reliable Power Solutions</small>
   <h3>Besom &amp; Cescom Intimation</h3>
-  <p>I supported two electricity billing systems serving <b>7,000–8,000 consumers</b>.</p>
-  <h4>Billing and application support</h4>
-  <p>I supported the workflow from maintaining meter details to generating bills and collecting payments. I resolved <b>25% of the application issues</b> across the two systems.</p>
+  <p>I supported two electricity billing applications serving <b>7,000–8,000 consumers</b>. My work covered meter information, bill generation and payment collection.</p>
+  <h4>Following a bill through the system</h4>
+  <p>Staff maintained meter details for each consumer, generated electricity bills and recorded payments. I supported those steps and investigated problems that interrupted the billing process.</p>
+  <p>I resolved <b>25% of the reported application issues</b> across the two systems.</p>
 </article>
 </section>
 <section id="experience" class="wrap"><div class="label">02 / Experience</div><h2>Work experience<span>.</span></h2>
@@ -160,7 +169,7 @@ form.addEventListener('input', () => {
   if (!submitButton.disabled) result.textContent = ''
 })
 form.addEventListener('submit', async event => {
-  if (location.protocol === 'file:') {
+  if (location.protocol === 'file:' || location.protocol === 'http:') {
     event.preventDefault()
     updateDraft()
     result.textContent = 'Local preview only. Use the email link above or the live portfolio to send.'
@@ -236,20 +245,26 @@ const icons = [
   'M15 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M5 20v-1a6.5 5 0 0 1 13 0v1 M18 5q5 3 0 6 M20 15q2 1 2 4',
   'M14 2L4 14h7l-1 8 10-12h-7z'
 ]
-const highlight = document.createElement('div')
-highlight.className = 'selection'
-picker.append(highlight)
-let selected = 0
-function alignHighlight() {
-  const button = buttons[selected]
-  highlight.style.transform = 'translate('+button.offsetLeft+'px,'+button.offsetTop+'px)'
-  highlight.style.width = button.offsetWidth+'px'
-  highlight.style.height = button.offsetHeight+'px'
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let selected = -1
+let transition = []
+function stopTransition(){
+  for (const animation of transition) animation.cancel()
+  transition = []
 }
+reducedMotion.addEventListener('change',stopTransition)
+const compactNames = ['School ERP','Exams & fees','Leap Admin','Inventory','HRMS-RCCL','Billing']
 const buttons = projects.map((article,i) => {
   const button = document.createElement('button')
   button.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'
-  button.append(article.querySelector('h3').textContent)
+  const title = article.querySelector('h3').textContent
+  button.setAttribute('aria-label', compactNames[i] === title ? title : compactNames[i]+' — '+title)
+  for (const [type,name] of [['full', title], ['compact',compactNames[i]]]) {
+    const label = document.createElement('span')
+    label.className = type
+    label.textContent = name
+    button.append(label)
+  }
   const count = document.createElement('div')
   count.className = 'project-count'
   count.textContent = String(i+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0')
@@ -262,28 +277,40 @@ const buttons = projects.map((article,i) => {
   return button
 })
 function selectProject(index){
+  if (index === selected) return
+  const previous = selected
+  const oldHeight = panel.getBoundingClientRect().height
+  stopTransition()
   selected = index
-  alignHighlight()
   projects.forEach((project,i)=>{
     project.inert = i !== index
     buttons[i].setAttribute('aria-pressed',i === index)
   })
-  if (matchMedia('(max-width:760px)').matches){
-    const button = buttons[index]
-    const left = button.offsetLeft
-    const right = left + button.offsetWidth
-    if (left < picker.scrollLeft || right > picker.scrollLeft + picker.clientWidth) {
-      picker.scrollTo({
-        left: left - (picker.clientWidth - button.offsetWidth) / 2,
-        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
-      })
-    }
+  if (previous < 0 || reducedMotion.matches) return
+  const next = projects[index]
+  const newHeight = panel.getBoundingClientRect().height
+  const timing = {duration:340, easing:'cubic-bezier(.22,.72,.18,1)'}
+  if (Math.abs(newHeight - oldHeight) > 1) {
+    transition.push(panel.animate([
+      {height:oldHeight+'px'}, {height:newHeight+'px'}
+    ],timing))
   }
+  // Keep the outgoing card opaque behind the incoming surface until it is covered.
+  const direction = index > previous ? 1 : -1
+  const axis = matchMedia('(max-width:760px)').matches ? 'X' : 'Y'
+  const shift = amount => 'translate'+axis+'('+direction*amount+'%)'
+  transition.push(
+    projects[previous].animate([
+      {visibility:'visible',transform:shift(0)},
+      {visibility:'visible',transform:shift(-14)}
+    ],timing),
+    next.animate([
+      {transform:shift(100),boxShadow:'0 0 26px #251e6226'},
+      {transform:shift(0),boxShadow:'0 0 0 transparent'}
+    ],timing)
+  )
 }
 selectProject(0)
-const pickerSize = new ResizeObserver(alignHighlight)
-pickerSize.observe(picker)
-buttons.forEach(button => pickerSize.observe(button))
 const themeButton = document.querySelector('#theme')
 const root = document.documentElement
 function updateThemeLabel() {
@@ -302,4 +329,4 @@ function toggle(open){links.classList.toggle('open',open);menu.setAttribute('ari
 menu.onclick=()=>toggle(!links.classList.contains('open'))
 document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){toggle(false);menu.focus()}})
-</script></body></html>
+</script><script src="motion.js"></script></body></html>
