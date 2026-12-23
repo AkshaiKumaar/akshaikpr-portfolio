@@ -165,10 +165,11 @@ try {
         <div class="wide" id="result" role="status" aria-live="polite"></div>
       </form>
     </div>
-    <div class="footline"><span>Akshai Kumaar KPR</span><a href="#home">Back to top</a></div>
+    <div class="footline"><span>© <span id="year">2026</span> Akshai Kumaar KPR. All rights reserved.</span><a href="#home">Back to top</a></div>
   </div>
 </footer>
 <script>
+document.getElementById('year').textContent = new Date().getFullYear()
 const form = document.querySelector('#enquiry')
 const result = document.querySelector('#result')
 const submitButton = form.querySelector('button')
