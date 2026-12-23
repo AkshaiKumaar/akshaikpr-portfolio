@@ -37,8 +37,8 @@
       if (!reduce.matches) target.classList.add('arrive')
     }
   },{rootMargin:'0px 0px -4% 0px'})
-  document.querySelectorAll('.stats>div,section>.label,section>h2,.showcase,.row,.contact-grid>div,#enquiry').forEach(el=>{
-    const delay = el.matches('.stats>div') ? [...el.parentElement.children].indexOf(el)*65 : el.matches('h2,#enquiry') ? 70 : 0
+  document.querySelectorAll('.stats>div,section>.label,section>h2,.showcase,.tech-card,.row,.contact-grid>div,#enquiry').forEach(el=>{
+    const delay = el.matches('.stats>div') ? [...el.parentElement.children].indexOf(el)*65 : el.matches('.tech-card') ? [...el.parentElement.children].indexOf(el)*85 : el.matches('h2,#enquiry') ? 70 : 0
     el.style.setProperty('--delay',delay+'ms')
     reveal.observe(el)
   })

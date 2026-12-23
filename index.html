@@ -9,11 +9,11 @@ try {
   document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=motion2">
+<link rel="stylesheet" href="style.css?v=technology1">
 </head>
 <body>
 <header><div class="progress" aria-hidden="true"></div><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
-<div id="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<div id="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#technology">Technology</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
 
 <button id="theme" type="button" aria-label="Switch to light mode">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
@@ -100,9 +100,33 @@ try {
 <div class="row"><small>Nov 2022 – Apr 2025</small><div><h3>Architect</h3>KNR Tech Solutions Pvt Ltd · Bengaluru<p>I documented requirements, analyzed gaps and coordinated three projects delivered on schedule. Improvements to code, SQL queries and caching contributed to a reported 30% gain in product performance and stability.</p></div></div>
 <div class="row"><small>Sep 2021 – Oct 2022</small><div><h3>Full Stack Web Developer</h3>Nsure Reliable Power Solutions Pvt Ltd · Bengaluru<p>I built responsive interfaces for 1,000 users with HTML, CSS, Bootstrap and JavaScript. I also developed PHP backends and managed MySQL databases alongside product and design teams.</p></div></div>
 </section>
-<section id="skills" class="wrap"><div class="label">03 / Skills &amp; education</div><h2>Skills &amp; education<span>.</span></h2>
-<div class="row"><h3>Development</h3><div>Application architecture, PHP, Laravel, CodeIgniter, MySQL database management, query optimization and caching<br>HTML, CSS, JavaScript, jQuery and Bootstrap</div></div>
-<div class="row"><h3>Project delivery</h3><div>Requirements gathering, process mapping, gap analysis, project planning and task tracking across the software development life cycle (SDLC)<br>Agile, Jira and Trello</div></div>
+<section id="technology" class="wrap">
+  <div class="label">03 / Technology</div>
+  <h2>Tools I work with<span>.</span></h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+      <h3>Backend &amp; data</h3>
+      <p>I build PHP applications and tune database queries and caching to keep school ERP modules responsive.</p>
+      <ul><li>PHP</li><li>Laravel</li><li>CodeIgniter</li><li>MySQL</li><li>SQL</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="M2 8h20M6 5.5h.1m3 0h.1M9 12l-3 2.5L9 17m6-5 3 2.5-3 2.5"/></svg>
+      <h3>Frontend</h3>
+      <p>I build responsive interfaces for tasks like registering students, calculating fees and tracking stock.</p>
+      <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>jQuery</li><li>Bootstrap</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M7.5 8v5m4.5-5v9m4.5-9v3"/></svg>
+      <h3>Project delivery</h3>
+      <p>I turn requirements into tasks, track progress with developers and coordinate testing before release.</p>
+      <ul><li>Jira</li><li>Trello</li><li>Agile</li><li>Code reviews</li></ul>
+    </div>
+  </div>
+</section>
+<section id="skills" class="wrap"><div class="label">04 / Skills &amp; education</div><h2>Skills &amp; education<span>.</span></h2>
+<div class="row"><h3>System design</h3><div>Application architecture, database management and integration of new modules into existing ERP systems.</div></div>
+<div class="row"><h3>Project delivery</h3><div>Requirements gathering, process mapping, gap analysis, project planning and task tracking across the software development life cycle (SDLC).</div></div>
 <div class="row"><h3>Team leadership</h3><div>Developer mentoring, code reviews and technical guidance. I coordinate testing and deployment with developers, designers and product managers.</div></div>
 <div class="row"><h3>Education</h3><div>M.Sc. Software Systems · Kongu Engineering College, Erode · 2016–2021</div></div>
 <div class="row"><h3>Certifications</h3><div><ul class="certifications">
@@ -117,7 +141,7 @@ try {
   <div class="wrap">
     <div class="contact-grid">
       <div>
-        <div class="label">04 / Contact</div>
+        <div class="label">05 / Contact</div>
         <h2>Let’s talk.</h2>
         <p>Have a role or project in mind? Tell me a little about it and I’ll get back to you by email.</p>
         <a class="email" href="mailto:kprakshai@gmail.com">kprakshai@gmail.com</a>
@@ -329,4 +353,4 @@ function toggle(open){links.classList.toggle('open',open);menu.setAttribute('ari
 menu.onclick=()=>toggle(!links.classList.contains('open'))
 document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){toggle(false);menu.focus()}})
-</script><script src="motion.js"></script></body></html>
+</script><script src="motion.js?v=technology1"></script></body></html>
