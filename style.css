@@ -42,7 +42,12 @@ article small{grid-column:1;grid-row:1}
 article h3,article p,details{grid-column:2}
 article h3{grid-row:1;font-size:clamp(29px,3vw,44px)}
 article p{max-width:640px;margin:12px 0}
-summary{cursor:pointer;font-weight:bold}
+article b{margin:0;color:var(--ink)}
+article small{padding-right:20px}
+summary{cursor:pointer;font-weight:bold;padding:8px 0}
+details[open]{border-left:3px solid var(--accent);padding-left:18px;margin-top:8px}
+details ul{padding-left:20px;max-width:640px;color:#435954;margin:6px 0}
+details li+li{margin-top:8px}
 h3{font-size:24px;letter-spacing:-.045em;line-height:1.3}
 footer{background:var(--ink);color:var(--paper)}
 footer h2{margin-bottom:16px}
