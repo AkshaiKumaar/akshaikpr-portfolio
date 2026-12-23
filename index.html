@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshai Kumaar KPR | PHP Developer & Technical Project Coordinator</title>
+<meta name="description" content="Explore Akshai Kumaar KPR’s work in Laravel, school ERP, inventory systems and technical project coordination.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="#home">AK<span>.</span></a>
+<div id="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+<a class="resume" href="Akshai-Kumaar-KPR.pdf">Résumé <span>↗</span></a>
+<button id="menu" aria-controls="links" aria-expanded="false">Menu</button></nav></header>
+<main id="home">
+<div class="wrap hero">
+<div><div class="label"><i></i> Chennai, India</div>
+<h1>Akshai<br>Kumaar KPR<span>.</span></h1>
+<h2>PHP Developer <em>&amp;</em><br> Technical Project Coordinator</h2>
+<p>I build software for schools and businesses, from the first conversation about requirements to the day a team ships a new feature.</p>
+<div class="actions"><a class="primary" href="#work">View projects <b>↘</b></a><a class="line" href="#contact">Get in touch ↗</a></div></div>
+<div class="portrait"><img src="akshai.jpg" alt="Akshai Kumaar KPR" width="314" height="400">
+<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><circle cx="60" cy="60" r="59" fill="var(--accent)"/><text><textPath href="#circle" textLength="269">DEVELOPMENT • DELIVERY • </textPath></text><path d="M47 46L32 60L47 74M73 46L88 60L73 74M66 39L54 81" fill="none" stroke="white" stroke-width="5"/></svg>
+</div></div>
+<div class="wrap stats"><div><strong>~5</strong>Years of experience</div><div><strong>22,000</strong>Students served by ERP modules</div><div><strong>14</strong>Schools using Leap Admin</div><div><strong>4–6</strong>Developers mentored</div></div>
+<section id="work" class="wrap"><div class="label">01 / Selected projects</div><h2>What I’ve built<span>.</span></h2>
+<article><small>HAL Simplify Solutions India</small><h3>School ERP</h3><p>I built registration, fee calculation and discipline modules for an existing ERP serving 22,000 students.</p>
+<details><summary>Project details</summary><p>I worked with 10 existing clients to refine exam and fee workflows. I also restructured code, tuned SQL queries and added caching. The team reported a 30% improvement in system speed and database responsiveness.</p></details></article>
+<article><small>KNR Tech Solutions</small><h3>Leap Admin</h3><p>I led development of a school management system for 14 schools, covering admissions, fees, exams and report cards.</p>
+<details><summary>Project details</summary><p>I mapped school processes, documented gaps and coordinated testing and deployment. I also mentored four to six developers through code reviews and technical guidance.</p></details></article>
+<article><small>Nsure Reliable Power Solutions</small><h3>RCCL &amp; NBL Stock</h3><p>I developed and maintained two inventory applications that tracked purchases, sales and stock transfers across 40 locations.</p>
+<details><summary>Project details</summary><p>The applications handled stock allocation and transfers between locations. I worked with product managers and designers, built responsive interfaces and maintained the MySQL databases behind the applications.</p></details></article>
+</section>
+<section id="experience" class="wrap"><div class="label">02 / Experience</div><h2>My career so far<span>.</span></h2>
+<div class="row"><small>May 2025 – Present</small><div><h3>Programmer Analyst</h3>HAL Simplify Solutions India · Chennai</div></div>
+<div class="row"><small>Nov 2022 – Apr 2025</small><div><h3>Architect</h3>KNR Tech Solutions Pvt Ltd · Bengaluru</div></div>
+<div class="row"><small>Sep 2021 – Oct 2022</small><div><h3>Full Stack Web Developer</h3>Nsure Reliable Power Solutions Pvt Ltd · Bengaluru</div></div>
+</section>
+<section id="skills" class="wrap"><div class="label">03 / Skills &amp; education</div><h2>How I work<span>.</span></h2>
+<div class="row"><h3>Development</h3><div>PHP, Laravel, CodeIgniter, MySQL, query optimization and caching<br>HTML, CSS, JavaScript, jQuery and Bootstrap</div></div>
+<div class="row"><h3>Project delivery</h3><div>Requirements analysis, process mapping, task planning, code reviews, mentoring, testing and deployment coordination<br>Agile, Jira and Trello</div></div>
+<div class="row"><h3>Education</h3><div>M.Sc. Software Systems · Kongu Engineering College, Erode · 2016–2021</div></div>
+<div class="row"><h3>Certifications</h3><div>Generative and Agentic AI, Python Programming, Microsoft Power BI and Lean Six Sigma Yellow Belt</div></div>
+</section></main>
+<footer id="contact"><div class="wrap"><div class="label">04 / Contact</div><h2>Let’s talk.</h2><a class="email" href="mailto:kprakshai@gmail.com">kprakshai@gmail.com ↗</a>
+<div class="actions"><a href="https://github.com/AkshaiKumaar">GitHub ↗</a><a href="https://www.linkedin.com/in/akshai-kumaar-kpr-3b567420a/">LinkedIn ↗</a><a href="Akshai-Kumaar-KPR.pdf" download>Download résumé ↓</a><a href="#home">Back to top ↑</a></div></div></footer>
+<script>
+const menu=document.querySelector('#menu'),links=document.querySelector('#links')
+function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'}
+menu.onclick=()=>toggle(!links.classList.contains('open'))
+document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){toggle(false);menu.focus()}})
+</script></body></html>
