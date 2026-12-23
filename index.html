@@ -128,7 +128,7 @@ try {
         </div>
         <div class="location">Chennai, India · IST (UTC+5:30)</div>
       </div>
-      <form id="enquiry" action="https://formsubmit.co/kprakshai@gmail.com" method="post">
+      <form id="enquiry" action="https://formsubmit.co/cf2cad293cbd43e2b02ccf9806001504" method="post">
         <input type="hidden" name="_subject" value="New portfolio enquiry">
         <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
         <label>Full name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" title="Enter your name"></label>
@@ -185,7 +185,7 @@ form.addEventListener('submit', async event => {
   submitButton.textContent = 'Sending…'
   result.textContent = 'Waiting for confirmation. You can keep editing your draft.'
   try {
-    const response = await fetch('https://formsubmit.co/ajax/kprakshai@gmail.com', {
+    const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
       method:'POST', headers:{Accept:'application/json'}, body:data, signal:controller.signal
     })
     const reply = await response.json()
