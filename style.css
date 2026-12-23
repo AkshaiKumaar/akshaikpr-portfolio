@@ -126,3 +126,4 @@ h3{margin:8px 0}
 .certifications{margin:0;padding-left:18px}
 .certifications li+li{margin-top:6px}
 #result a{text-decoration:underline;color:var(--hover)}
+#draft a{color:var(--hover);text-decoration:underline;text-underline-offset:3px}
