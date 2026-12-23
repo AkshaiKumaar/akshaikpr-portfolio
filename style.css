@@ -94,3 +94,35 @@ section,footer{padding:54px 0}
 h2{margin-bottom:28px}
 h3{margin:8px 0}
 }
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:42% 1fr;gap:6%}
+.contact-grid p,.location{max-width:370px;color:#c4cfdc}
+.contact-grid .actions{gap:18px;margin-top:30px}
+.contact-grid .email{font-size:clamp(20px,2.25vw,30px)}
+.location{font-size:14px;margin-top:32px}
+#enquiry{background:var(--paper);color:var(--ink);border:1px solid var(--rule);border-radius:22px;padding:clamp(20px,2.4vw,36px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;min-width:0}
+#enquiry label{font:bold 15px/1.4 Arial,sans-serif}
+#enquiry span,#enquiry small{font:normal 13px/1.4 Arial,sans-serif;color:var(--muted);letter-spacing:0;text-transform:none}
+#enquiry input,#enquiry textarea{display:block;width:100%;margin-top:8px;background:transparent;border:1px solid var(--rule);color:inherit;font:16px/1.4 Arial,sans-serif;border-radius:9px;padding:12px;scroll-margin-top:12px}
+#enquiry input[hidden]{display:none}
+#enquiry textarea{resize:vertical;min-height:112px}
+#enquiry textarea::placeholder{color:var(--muted)}
+#enquiry :focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.wide{grid-column:1/-1}
+.send,.footline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.send button{cursor:pointer;border:0;font:bold 15px Arial,sans-serif}
+.send button:disabled{cursor:wait;opacity:.7}
+.send a{text-decoration:underline}
+.send a:hover{color:var(--hover)}
+#result:empty{display:none}
+#result{overflow-wrap:anywhere}
+.footline{margin-top:54px;padding-top:22px;border-top:1px solid #ffffff42;font-size:14px}
+.footline span{color:inherit}
+#contact{padding-bottom:30px}
+@media(max-width:960px){.contact-grid{grid-template-columns:100%;gap:32px}.contact-grid p{max-width:540px}.location{margin-top:18px}}
+@media(max-width:580px){#enquiry{grid-template-columns:minmax(0,1fr);gap:16px}.send button{width:100%}.send{justify-content:center}}
+#experience .row p{max-width:640px;margin:12px 0 0;font-size:16px}
+.certifications{margin:0;padding-left:18px}
+.certifications li+li{margin-top:6px}
+#result a{text-decoration:underline;color:var(--hover)}
