@@ -1,20 +1,20 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Akshai Kumaar KPR | PHP Developer & Technical Project Coordinator</title>
 <meta name="description" content="Explore Akshai Kumaar KPR’s work in Laravel, school ERP, inventory systems and technical project coordination.">
 <script>
 try {
-  if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.dataset.theme = 'light'
+  document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=contact2">
+<link rel="stylesheet" href="style.css?v=lavender1">
 </head>
 <body>
-<header><nav class="wrap"><a class="brand" href="#home">AK<span>.</span></a>
+<header><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
 <div id="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
-<a class="resume" href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Resume <span>↗</span></a>
+
 <button id="theme" type="button" aria-label="Switch to light mode">
   <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
     <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
@@ -23,17 +23,20 @@ try {
 </button>
 <button id="menu" aria-controls="links" aria-expanded="false">Menu</button></nav></header>
 <main id="home">
-<div class="wrap hero">
-<div><div class="label"><i></i> Erode, Tamil Nadu, India</div>
-<h1>Akshai<br>Kumaar KPR<span>.</span></h1>
-<h2>PHP Developer <em>&amp;</em><br> Technical Project Coordinator</h2>
-<p>I design PHP applications for schools and businesses, mentor developers and coordinate delivery from requirements through deployment.</p>
-<div class="actions"><a class="primary" href="#work">View projects <b>↘</b></a><a class="line" href="#contact">Get in touch ↗</a></div></div>
-<div class="portrait"><img src="akshai.jpg?v=2" alt="Akshai Kumaar KPR" width="1164" height="1600">
-<svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"/></defs><circle cx="60" cy="60" r="59" fill="var(--accent)"/><text><textPath href="#circle" textLength="269">DEVELOPMENT • DELIVERY • </textPath></text><path d="M47 46L32 60L47 74M73 46L88 60L73 74M66 39L54 81" fill="none" stroke="white" stroke-width="5"/></svg>
-</div></div>
-<div class="wrap stats"><div><strong>~5</strong>Years of experience</div><div><strong>22,000</strong>Students served by ERP modules</div><div><strong>14</strong>Schools using Leap Admin</div><div><strong>4–6</strong>Developers mentored</div></div>
-<section id="work" class="wrap"><div class="label">01 / Selected projects</div><h2>What I’ve built<span>.</span></h2>
+<div class="hero"><div class="wrap intro">
+<div class="copy"><div class="label"><i></i>Erode, Tamil Nadu, India</div>
+<h1>I build software<br>for the way<br><span>schools work.</span></h1>
+<p>I’m <b>Akshai Kumaar KPR</b>, a PHP developer and technical project coordinator. I build school and business systems, from online registration to fees, exams and inventory.</p>
+<div class="actions"><a class="primary" href="#work">Explore projects <b>↘</b></a>
+<a class="resume" href="Akshai-Kumaar-KPR.pdf?v=b6e31813e348" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume <b>↓</b></a></div>
+</div>
+<div class="portrait">
+<div class="photo"><img src="portrait-lavender.png" alt="Akshai Kumaar KPR" width="1070" height="1470"></div>
+<div class="badge"><strong>5</strong>Years of<br>experience</div>
+<div class="spark" aria-hidden="true">✳</div>
+</div></div></div>
+<div class="wrap stats"><div><strong>22,000</strong>Students served by ERP modules</div><div><strong>14</strong>Schools using Leap Admin</div><div><strong>40</strong>Inventory locations</div><div><strong>4–6</strong>Developers mentored</div></div>
+<section id="work" class="wrap"><div class="label">01 / Selected projects</div><h2>Project highlights<span>.</span></h2>
 <article>
   <small>HAL Simplify Solutions India</small>
   <h3>School ERP</h3>
@@ -95,12 +98,12 @@ try {
   </details>
 </article>
 </section>
-<section id="experience" class="wrap"><div class="label">02 / Experience</div><h2>My career so far<span>.</span></h2>
+<section id="experience" class="wrap"><div class="label">02 / Experience</div><h2>Work experience<span>.</span></h2>
 <div class="row"><small>May 2025 – Dec 2026</small><div><h3>Programmer Analyst</h3>HAL Simplify Solutions India · Chennai<p>I helped design, test and launch Laravel modules. This work contributed to a reported 20% increase in sales and customer engagement.</p></div></div>
 <div class="row"><small>Nov 2022 – Apr 2025</small><div><h3>Architect</h3>KNR Tech Solutions Pvt Ltd · Bengaluru<p>I documented requirements, analyzed gaps and coordinated three projects delivered on schedule. Improvements to code, SQL queries and caching contributed to a reported 30% gain in product performance and stability.</p></div></div>
 <div class="row"><small>Sep 2021 – Oct 2022</small><div><h3>Full Stack Web Developer</h3>Nsure Reliable Power Solutions Pvt Ltd · Bengaluru<p>I built responsive interfaces for 1,000 users with HTML, CSS, Bootstrap and JavaScript. I also developed PHP backends and managed MySQL databases alongside product and design teams.</p></div></div>
 </section>
-<section id="skills" class="wrap"><div class="label">03 / Skills &amp; education</div><h2>How I work<span>.</span></h2>
+<section id="skills" class="wrap"><div class="label">03 / Skills &amp; education</div><h2>Skills &amp; education<span>.</span></h2>
 <div class="row"><h3>Development</h3><div>Application architecture, PHP, Laravel, CodeIgniter, MySQL database management, query optimization and caching<br>HTML, CSS, JavaScript, jQuery and Bootstrap</div></div>
 <div class="row"><h3>Project delivery</h3><div>Requirements gathering, process mapping, gap analysis, project planning and task tracking across the software development life cycle (SDLC)<br>Agile, Jira and Trello</div></div>
 <div class="row"><h3>Team leadership</h3><div>Developer mentoring, code reviews and technical guidance. I coordinate testing and deployment with developers, designers and product managers.</div></div>
@@ -169,6 +172,12 @@ form.addEventListener('input', () => {
   if (!submitButton.disabled) result.textContent = ''
 })
 form.addEventListener('submit', async event => {
+  if (location.protocol === 'file:') {
+    event.preventDefault()
+    updateDraft()
+    result.textContent = 'Local preview only. Use the email link above or the live portfolio to send.'
+    return
+  }
   event.preventDefault()
   if (submitButton.disabled) return
   validateContact()
@@ -218,6 +227,40 @@ form.addEventListener('submit', async event => {
 </script>
 
 <script>
+const work = document.querySelector('#work')
+const projects = [...work.querySelectorAll('article')]
+const picker = document.createElement('div')
+picker.className = 'picker'
+picker.setAttribute('role','group')
+picker.setAttribute('aria-label','Select a project')
+const showcase = document.createElement('div')
+showcase.className = 'showcase'
+const panel = document.createElement('div')
+panel.setAttribute('aria-live','polite')
+panel.id = 'project-details'
+showcase.append(picker,panel)
+work.append(showcase)
+const buttons = projects.map((article,i) => {
+  const button = document.createElement('button')
+  button.innerHTML = '<small>0'+(i+1)+'</small>'+article.querySelector('h3').textContent+'<span aria-hidden="true">↗</span>'
+  button.setAttribute('aria-controls',panel.id)
+  picker.append(button)
+  panel.append(article)
+  article.querySelector('details').open = true
+  button.onclick = () => selectProject(i)
+  return button
+})
+function selectProject(index){
+  projects.forEach((project,i)=>{
+    project.hidden = i !== index
+    buttons[i].setAttribute('aria-pressed',i === index)
+  })
+  if (matchMedia('(max-width:760px)').matches){
+    const button = buttons[index]
+    picker.scrollLeft = button.offsetLeft - (picker.clientWidth-button.offsetWidth)/2
+  }
+}
+selectProject(0)
 const themeButton = document.querySelector('#theme')
 const root = document.documentElement
 function updateThemeLabel() {
