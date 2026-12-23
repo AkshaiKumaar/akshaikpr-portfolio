@@ -9,7 +9,7 @@ try {
   document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
 } catch {}
 </script>
-<link rel="stylesheet" href="style.css?v=lavender2">
+<link rel="stylesheet" href="style.css?v=projects3">
 </head>
 <body>
 <header><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
@@ -41,61 +41,49 @@ try {
   <small>HAL Simplify Solutions India</small>
   <h3>School ERP</h3>
   <p>I built three modules for an existing school ERP serving <b>22,000 students</b>.</p>
-  <details>
-    <summary>Explore the three modules</summary>
-    <ul>
-      <li><b>Online Registration</b> brought student registration into the existing ERP.</li>
-      <li><b>Online Fee Calculator</b> let users calculate student fees online.</li>
-      <li><b>Student Discipline Management</b> gave staff a place to manage discipline records within the same system.</li>
-    </ul>
-  </details>
+  <h4>Three ERP modules</h4>
+  <ul>
+    <li><b>Online Registration</b> brought student registration into the existing ERP.</li>
+    <li><b>Online Fee Calculator</b> let users calculate student fees online.</li>
+    <li><b>Student Discipline Management</b> gave staff a place to manage discipline records within the same system.</li>
+  </ul>
 </article>
 <article>
   <small>HAL Simplify Solutions India</small>
   <h3>Exams &amp; fee management</h3>
   <p>I worked with <b>10 existing clients</b> to understand how they managed exams and fees, then coordinated changes to those workflows.</p>
-  <details>
-    <summary>Development and performance</summary>
-    <p>I helped design, test and deploy Laravel modules using PHP, JavaScript and jQuery. I also restructured application code, optimized SQL queries and added caching.</p>
-    <p>These changes contributed to a reported <b>30% improvement</b> in system speed and database responsiveness.</p>
-  </details>
+  <h4>Development and performance</h4>
+  <p>I helped design, test and deploy Laravel modules using PHP, JavaScript and jQuery. I also restructured application code, optimized SQL queries and added caching.</p>
+  <p>These changes contributed to a reported <b>30% improvement</b> in system speed and database responsiveness.</p>
 </article>
 <article>
   <small>KNR Tech Solutions</small>
   <h3>Leap Admin</h3>
   <p>I led development of a school management system for <b>14 schools</b>. We delivered five modules, including online applications, fee management, examinations and report cards.</p>
-  <details>
-    <summary>Project delivery and mentoring</summary>
-    <p>I mapped school processes, identified gaps in the software and translated requirements into functional designs. I coordinated development, testing and deployment. This work addressed 65% of the project requirements.</p>
-    <p>I mentored <b>four to six developers</b> through code reviews, technical guidance and knowledge sharing.</p>
-  </details>
+  <h4>Project delivery and mentoring</h4>
+  <p>I mapped school processes, identified gaps in the software and translated requirements into functional designs. I coordinated development, testing and deployment. This work addressed 65% of the project requirements.</p>
+  <p>I mentored <b>four to six developers</b> through code reviews, technical guidance and knowledge sharing.</p>
 </article>
 <article>
   <small>Nsure Reliable Power Solutions</small>
   <h3>RCCL-Stock &amp; NBL-Stock</h3>
   <p>I developed and maintained two inventory applications for teams managing stock across <b>40 locations</b>.</p>
-  <details>
-    <summary>Inventory workflows</summary>
-    <p>Teams could record purchases and sales, allocate stock to locations and track transfers between them. I worked with product managers and designers to turn user requirements into interface and database changes.</p>
-  </details>
+  <h4>Inventory workflows</h4>
+  <p>Teams could record purchases and sales, allocate stock to locations and track transfers between them. I worked with product managers and designers to turn user requirements into interface and database changes.</p>
 </article>
 <article>
   <small>Nsure Reliable Power Solutions</small>
   <h3>HRMS-RCCL</h3>
   <p>I built and maintained an HR system for <b>250 employees</b>, bringing staff records, attendance and work locations together.</p>
-  <details>
-    <summary>Employee and attendance tracking</summary>
-    <p>The system let HR staff maintain employee information, check attendance and see where employees were working. My role covered both the initial development and ongoing maintenance of these features.</p>
-  </details>
+  <h4>Employee and attendance tracking</h4>
+  <p>The system let HR staff maintain employee information, check attendance and see where employees were working. My role covered both the initial development and ongoing maintenance of these features.</p>
 </article>
 <article>
   <small>Nsure Reliable Power Solutions</small>
   <h3>Besom &amp; Cescom Intimation</h3>
   <p>I supported two electricity billing systems serving <b>7,000–8,000 consumers</b>.</p>
-  <details>
-    <summary>Billing and application support</summary>
-    <p>I supported the workflow from maintaining meter details to generating bills and collecting payments. I resolved <b>25% of the application issues</b> across the two systems.</p>
-  </details>
+  <h4>Billing and application support</h4>
+  <p>I supported the workflow from maintaining meter details to generating bills and collecting payments. I resolved <b>25% of the application issues</b> across the two systems.</p>
 </article>
 </section>
 <section id="experience" class="wrap"><div class="label">02 / Experience</div><h2>Work experience<span>.</span></h2>
@@ -246,18 +234,25 @@ const buttons = projects.map((article,i) => {
   button.setAttribute('aria-controls',panel.id)
   picker.append(button)
   panel.append(article)
-  article.querySelector('details').open = true
+  article.inert = i !== 0
   button.onclick = () => selectProject(i)
   return button
 })
 function selectProject(index){
   projects.forEach((project,i)=>{
-    project.hidden = i !== index
+    project.inert = i !== index
     buttons[i].setAttribute('aria-pressed',i === index)
   })
   if (matchMedia('(max-width:760px)').matches){
     const button = buttons[index]
-    picker.scrollLeft = button.offsetLeft - (picker.clientWidth-button.offsetWidth)/2
+    const left = button.offsetLeft
+    const right = left + button.offsetWidth
+    if (left < picker.scrollLeft || right > picker.scrollLeft + picker.clientWidth) {
+      picker.scrollTo({
+        left: left - (picker.clientWidth - button.offsetWidth) / 2,
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+      })
+    }
   }
 }
 selectProject(0)
