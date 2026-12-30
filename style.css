@@ -229,3 +229,54 @@ header.scrolled{box-shadow:0 6px 28px #17154b0d,inset 0 -1px var(--rule)}
 }
 @media(min-width:761px) and (max-width:960px){#links{gap:16px;font-size:14px}}
 @media(max-width:760px){#links.open{gap:10px;max-height:calc(100dvh - 66px);overflow:auto}}
+
+.copy .role{color:var(--accent);font-weight:700;font-size:clamp(22px,2.1vw,32px);margin:0 0 12px;letter-spacing:-.035em}
+.copy .mobility{font-size:14px;font-weight:500;margin-top:16px}
+article .topics{display:flex;flex-wrap:wrap;gap:7px;list-style:none;padding:0;margin:22px 0 0}
+article .topics li{font-size:13px;color:var(--accent);border:1px solid var(--rule);border-radius:20px;padding:5px 10px;margin:0}
+.stats div{flex:1;min-width:0;padding-right:12px}
+
+/* Section shortcuts stay in the margins, including on narrow touch screens. */
+.section-rail{
+  position:fixed;top:calc(50% + 32px);transform:translateY(-50%);z-index:3;
+  gap:0;flex-direction:column;height:auto;width:clamp(24px,6vw,44px);
+  --inset:clamp(0px,calc(3.5vw - 22px),32px);
+}
+.section-rail.left{left:var(--inset)}
+.section-rail.right{right:var(--inset)}
+.section-rail a{
+  position:relative;display:grid;place-items:center;width:100%;height:clamp(26px,8dvh,42px);
+  border-radius:20px;touch-action:manipulation
+}
+.section-rail a::before{
+  content:"";width:6px;height:6px;border-radius:12px;
+  background:var(--surface);border:1px solid var(--muted);box-sizing:border-box;
+  box-shadow:0 0 0 2px var(--paper)
+}
+.section-rail a[aria-current]::before{
+  height:12px;background:var(--accent);border-color:var(--accent)
+}
+.section-rail span{
+  position:absolute;pointer-events:none;opacity:0;background:var(--ink);color:var(--paper);
+  padding:6px 12px;border-radius:9px;font-size:13px;font-weight:600;white-space:nowrap
+}
+.section-rail.left span{left:100%}
+.section-rail.right span{right:100%}
+.section-rail a:focus-visible span{opacity:1}
+@media(hover:hover){
+  .section-rail a:hover span{opacity:1}
+  .section-rail a:hover::before{border-color:var(--accent);background:var(--accent)}
+}
+@media(prefers-reduced-motion:no-preference){
+  .section-rail a::before{transition:height .2s,background .2s,border-color .2s}
+  .section-rail span{transition:opacity .15s}
+}
+@media(max-width:760px){
+  .section-rail{width:clamp(24px,6vw,36px);--inset:0px}
+  .section-rail a::before{width:5px;height:5px}
+  .section-rail a[aria-current]::before{height:10px}
+  .section-rail a:active span{opacity:1}
+  header:has(#links.open)~.section-rail{visibility:hidden}
+  main .wrap,footer .wrap{max-width:calc(100% - 48px)}
+}
+@media print{.section-rail{display:none}}

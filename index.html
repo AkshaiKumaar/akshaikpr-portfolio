@@ -1,67 +1,384 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f6f7ff">
-<title>Under maintenance | Akshai Kumaar KPR</title>
-<meta name="description" content="Akshai Kumaar KPR’s portfolio is temporarily under maintenance. Get in touch by email or LinkedIn.">
-<style>
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr auto;background:radial-gradient(ellipse at 50% 36%,#e4dfff 0,transparent 57%),#f6f7ff;color:#111830;font:16px/1.55 "Helvetica Neue",Arial,sans-serif}
-header,footer{width:min(88%,1150px);margin:auto;display:flex;align-items:center;justify-content:space-between;padding:24px 0}
-header{font-weight:600;gap:14px;justify-content:flex-start}
-.logo{font-size:30px;font-weight:800;letter-spacing:-2px;line-height:1}
-.logo span{color:#6444d7;font-size:20px;vertical-align:top;margin-left:3px}
-main{align-self:center;text-align:center;padding:32px 6% 54px}
-svg{width:min(225px,57vw);height:auto;display:block;margin:0 auto 32px;overflow:visible}
-h1{font-size:clamp(40px,6.6vw,92px);letter-spacing:-.065em;line-height:1.05;margin:0;text-wrap:balance}
-h1 span{color:#6444d7}
-p{color:#474e6b;font-size:clamp(16px,1.5vw,20px);max-width:490px;margin:22px auto 30px;text-wrap:balance}
-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-a{display:inline-block;border:1px solid #111830;border-radius:10px;color:inherit;text-decoration:none;padding:13px 24px;font-weight:600;font-size:15px}
-a:first-child{color:white;background:#111830;box-shadow:4px 4px #cdc4ff}
-a:hover{color:white;background:#6444d7;border-color:#6444d7}
-a:focus-visible{outline:3px solid #6444d7;outline-offset:4px}
-footer{display:block;border-top:1px solid #d6d9ef;color:#474e6b;font-size:14px}
-@media(prefers-reduced-motion:no-preference){
-  .halo{animation:pulse 2.4s ease-in-out infinite}
-  @keyframes pulse{50%{opacity:.22}}
-}
-@media(max-width:580px){h1 span{display:block}footer{justify-content:center;text-align:center}}
-</style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Akshai Kumaar KPR | Senior PHP Developer | Laravel &amp; CodeIgniter</title>
+<meta name="description" content="Explore Akshai’s PHP and Laravel work in billing automation, payments, inventory, HR and ERP systems, plus his experience leading software delivery.">
+<script>
+try {
+  document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'dark' ? 'dark' : 'light'
+} catch {}
+</script>
+<link rel="stylesheet" href="style.css?v=sidenav2">
 </head>
 <body>
-<header><div class="logo" aria-hidden="true">AK<span>✳</span></div>Akshai Kumaar KPR</header>
-<main>
-<svg viewBox="0 0 240 160" aria-hidden="true">
-  <defs>
-    <pattern id="stripe" width="38" height="38" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-      <rect width="38" height="38" fill="#fafaff"/><rect width="19" height="38" fill="#7455ee"/>
-    </pattern>
-  </defs>
-  <ellipse cx="120" cy="147" rx="105" ry="7" fill="#c9c1f4"/>
-  <g fill="#fff" stroke="#111830" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">
-    <path d="M45 145V57h13v88zm137 0V57h13v88z" fill="#aba1ed"/>
-    <path d="M34 145h35m102 0h35M52 58V43m136 15V43"/>
-    <g fill="#ffb641">
-      <circle class="halo" cx="52" cy="33" r="21" stroke="none" opacity=".36"/>
-      <circle class="halo" cx="188" cy="33" r="21" stroke="none" opacity=".36"/>
-      <circle cx="52" cy="33" r="11"/><circle cx="188" cy="33" r="11"/>
-    </g>
-    <rect x="20" y="55" width="200" height="43" rx="7" fill="url(#stripe)"/>
-    <rect x="20" y="106" width="200" height="20" rx="5" fill="#c6baff"/>
-    <path d="M107 13l-9 10 9 10m26-20 9 10-9 10m-10-24-6 28" stroke="#6444d7"/>
-  </g>
-</svg>
-<h1>Under <span>maintenance.</span></h1>
-<p>I’m updating my portfolio. Please check back soon or get in touch directly.</p>
-<nav aria-label="Contact Akshai">
-  <a href="mailto:kprakshai@gmail.com">Email me</a>
-  <a href="https://www.linkedin.com/in/akshai-kumaar-kpr-3b567420a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-</nav>
-</main>
-<footer>© <span id="year">2026</span> Akshai Kumaar KPR. All rights reserved.</footer>
-<script>document.querySelector('#year').textContent = new Date().getFullYear()</script>
-</body>
-</html>
+<header><div class="progress" aria-hidden="true"></div><nav class="wrap"><a class="brand" href="#home">AK<span>✳</span></a>
+<div id="links"><a href="#work">Projects</a><a href="#experience">Experience</a><a href="#technology">Technology</a><a href="#skills">Leadership</a><a href="#contact">Contact</a></div>
+
+<button id="theme" type="button" aria-label="Switch to light mode">
+  <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+    <path class="moon" d="M21 13a9 9 0 1 1-10-10 8 8 0 0 0 10 10Z"/>
+  </svg>
+</button>
+<button id="menu" aria-controls="links" aria-expanded="false">Menu</button></nav></header>
+<main id="home">
+<div class="hero"><div class="wrap intro">
+<div class="copy"><div class="label"><i></i>Available immediately</div>
+<h1>Akshai<br>Kumaar KPR<span>.</span></h1>
+<p class="role">Senior PHP Developer</p>
+<p>I build billing, inventory and HR systems with Laravel, CodeIgniter and MySQL. Over the past five years, I’ve automated invoicing, integrated Razorpay and Paytm, and led ERP projects from requirements to release.</p>
+<p class="mobility">Open to relocation across India</p>
+<div class="actions"><a class="primary" href="#work">Explore projects</a>
+<a class="resume" href="Akshai-Kumaar-KPR.pdf?v=3bc303716cca" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume</a></div>
+</div>
+<div class="portrait">
+<div class="photo"><img src="portrait-lavender.png" alt="Akshai Kumaar KPR" width="1070" height="1470"></div>
+<div class="badge"><strong>5+</strong>Years of<br>experience</div>
+<div class="spark" aria-hidden="true">✳</div>
+</div></div></div>
+<div class="wrap stats">
+  <div><strong>40</strong>Inventory locations</div>
+  <div><strong>250</strong>Employees served by HR software</div>
+  <div><strong>10</strong>Clients consulted on ERP updates</div>
+  <div><strong>4–6</strong>Developers mentored</div>
+</div>
+<section id="work" class="wrap"><div class="label">01 / Selected projects</div><h2>Project highlights<span>.</span></h2>
+<article>
+  <small>HAL Simplify Solutions India</small>
+  <h3>Invoice automation</h3>
+  <p>I automated annual fee invoicing with <b>Laravel queues</b>. A scheduled task processed invoices in batches every five minutes, so the application could generate bills in the background.</p>
+  <h4>From client requests to release</h4>
+  <p>I gathered requirements from <b>10 clients</b> and coordinated development, testing and deployment of updates to fee management and examination workflows. Families could pay online or in person.</p>
+  <ul class="topics"><li>Laravel</li><li>Queues</li><li>Job scheduling</li></ul>
+</article>
+<article>
+  <small>Nsure Reliable Power Solutions</small>
+  <h3>Inventory management</h3>
+  <p>I built and maintained <b>RCCL-Stock and NBL-Stock</b>, two applications that tracked purchases, sales and stock movements across <b>40 locations</b>.</p>
+  <h4>How teams tracked stock</h4>
+  <p>Staff recorded incoming purchases, allocated stock to individual locations and tracked transfers separately from sales. That distinction let them see when an item moved to another location and when it left inventory through a sale.</p>
+  <ul class="topics"><li>Stock allocation</li><li>Transfers</li><li>Sales</li></ul>
+</article>
+<article>
+  <small>Nsure Reliable Power Solutions</small>
+  <h3>Electricity billing</h3>
+  <p>I maintained the Besom and Cescom Intimation applications, which supported electricity billing for <b>7,000–8,000 consumers</b>.</p>
+  <h4>From meter reading to payment</h4>
+  <p>Staff used meter records to generate bills and record payments. I supported the applications across those steps and worked with product managers and designers to translate user requirements into software changes.</p>
+  <ul class="topics"><li>Meter records</li><li>Billing</li><li>Payment collection</li></ul>
+</article>
+<article>
+  <small>Nsure Reliable Power Solutions</small>
+  <h3>HR &amp; attendance</h3>
+  <p>I developed and maintained <b>HRMS-RCCL</b> for a workforce of <b>250 employees</b>. The application brought employee records, attendance and work locations together.</p>
+  <h4>Attendance locations in Google Maps</h4>
+  <p>I used Google Maps to show where an employee marked attendance and where their assigned subdivision was located. The application calculated the distance between those two points so HR staff could see how far the employee was from their assigned location at check-in.</p>
+  <ul class="topics"><li>HRMS</li><li>Attendance</li><li>Google Maps</li></ul>
+</article>
+<article>
+  <small>HAL Simplify Solutions India</small>
+  <h3>ERP modules</h3>
+  <p>I designed and integrated three modules into an existing school ERP serving <b>22,000 students</b>. Students could register online, families could calculate fees and staff could manage discipline records.</p>
+  <h4>Extending an existing system</h4>
+  <p>I used a configurable framework to build dynamic forms, run database migrations and generate reports. I also worked with GitLab and GitHub CI/CD pipelines to release module updates.</p>
+  <ul class="topics"><li>Dynamic forms</li><li>Migrations</li><li>CI/CD</li></ul>
+</article>
+<article>
+  <small>KNR Tech Solutions</small>
+  <h3>Leap Admin</h3>
+  <p>I led development of Leap Admin for <b>14 schools</b>. We delivered five modules, including online applications, fee management, examinations and report cards.</p>
+  <h4>Leading the development team</h4>
+  <p>I mapped staff workflows, identified gaps in the software and translated requirements into functional designs. I tracked tasks, reviewed code and mentored <b>4–6 developers</b> through testing and release.</p>
+  <ul class="topics"><li>ERP delivery</li><li>Code reviews</li><li>Mentoring</li></ul>
+</article>
+</section>
+<section id="experience" class="wrap"><div class="label">02 / Experience</div><h2>Work experience<span>.</span></h2>
+<div class="row"><small>May 2025 – Dec 2026</small><div><h3>Programmer Analyst</h3>HAL Simplify Solutions India · Chennai<p>I built new Laravel features for registration and fee calculation, automated invoicing with scheduled jobs and improved response times through SQL tuning and caching. <strong>14 schools</strong> were pleased with the new features and faster performance.</p></div></div>
+<div class="row"><small>Nov 2022 – Apr 2025</small><div><h3>Architect</h3>KNR Tech Solutions Pvt Ltd · Bengaluru<p>I led the team that built an ERP system from scratch, mapping client workflows and guiding development, testing and release. By the time I left, the ERP had helped KNR win <strong>2 new clients</strong> and attract calls from <strong>6 other prospective clients</strong>. I also coordinated three projects delivered on schedule.</p></div></div>
+<div class="row"><small>Sep 2021 – Oct 2022</small><div><h3>Full Stack Web Developer</h3>Nsure Reliable Power Solutions Pvt Ltd · Bengaluru<p>I built a Google Maps feature for an HR system serving <strong>250 employees</strong>. It showed how far each check-in was from the employee’s assigned subdivision. I also built responsive interfaces for 1,000 users, developed PHP backends and managed MySQL databases.</p></div></div>
+</section>
+<section id="technology" class="wrap">
+  <div class="label">03 / Technology</div>
+  <h2>Tools I work with<span>.</span></h2>
+  <div class="tech-grid">
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg>
+      <h3>Backend development</h3>
+      <p>I’ve worked with Laravel for four years and CodeIgniter for two and a half. I keep business rules in service classes and use repositories to separate database access from controllers.</p>
+      <ul><li>PHP</li><li>Laravel</li><li>CodeIgniter</li><li>OOP</li><li>MVC</li><li>Eloquent relationships</li><li>Collections</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5a8 3 0 1 0 16 0 8 3 0 1 0-16 0M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg>
+      <h3>Databases &amp; performance</h3>
+      <p>I design MySQL schemas, tune slow queries and cache frequently used data in Redis. I use parameterized queries and transactions to protect data and roll back incomplete changes.</p>
+      <ul><li>MySQL</li><li>Redis</li><li>Query Builder</li><li>Indexing</li><li>Joins</li><li>Subqueries</li><li>Stored procedures</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 10h20M6 15h4"/></svg>
+      <h3>Payments &amp; APIs</h3>
+      <p>I’ve built endpoints that return JSON, used bearer tokens for API requests and handled payment callbacks. I integrated Razorpay and Paytm, plus services for SMS, WhatsApp and email.</p>
+      <ul><li>REST APIs</li><li>Webhooks</li><li>Razorpay</li><li>Paytm</li><li>Google Maps</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 .01 0M12 7v5l4 2"/></svg>
+      <h3>Automation &amp; deployment</h3>
+      <p>I use Laravel events and listeners to trigger follow-up tasks, send automated notifications and schedule background jobs. I’ve used GitHub and GitLab for releases.</p>
+      <ul><li>Laravel Scheduler</li><li>Queues</li><li>Artisan</li><li>Migrations</li><li>Cron</li><li>Git</li><li>CI/CD</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 4h20v16H2zM2 9h20M6 6.5h.1M9 6.5h.1"/></svg>
+      <h3>Frontend development</h3>
+      <p>I’ve built responsive interfaces for 1,000 users. My work also includes file uploads, Excel imports and exports, and PDF generation.</p>
+      <ul><li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>jQuery</li><li>AJAX</li><li>Bootstrap</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h4"/></svg>
+      <h3>Development workflow</h3>
+      <p>I track work in Jira and Trello and use Codex to assist with development. I have basic familiarity with Postman, PHPUnit, middleware, service providers, Docker, Linux and Amazon S3.</p>
+      <ul><li>Jira</li><li>Trello</li><li>Agile</li><li>Codex</li><li>Code reviews</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2l9 4v6q0 6-9 10-9-4-9-10V6zM8 12l3 3 5-6"/></svg>
+      <h3>Application security</h3>
+      <p>I’ve worked on multi-tenant applications that keep each client’s data separate. I maintained existing Laravel request validation rules and CSRF protection in Blade forms.</p>
+      <ul><li>Role-based access control</li><li>Sessions</li><li>Cookies</li></ul>
+    </div>
+    <div class="tech-card">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h5l3-8 4 16 2-8h4"/></svg>
+      <h3>Production support</h3>
+      <p>I investigate issues reported by customers, trace errors in Laravel logs and use exception handling to manage failures in live applications.</p>
+      <ul><li>Debugging</li><li>Log analysis</li><li>Exception handling</li></ul>
+    </div>
+  </div>
+</section>
+<section id="skills" class="wrap"><div class="label">04 / Leadership &amp; education</div><h2>Leadership &amp; education<span>.</span></h2>
+<div class="row"><h3>System design</h3><div>Application architecture, database management and integration of new modules into existing ERP systems.</div></div>
+<div class="row"><h3>Project delivery</h3><div>Requirements gathering, process mapping, gap analysis, functional design, project planning and task tracking across the software development life cycle (SDLC).</div></div>
+<div class="row"><h3>Team leadership</h3><div>I mentored 4–6 developers through code reviews and technical guidance. I coordinated testing and deployment across three projects delivered on schedule.</div></div>
+<div class="row"><h3>Education</h3><div>M.Sc. Software Systems · Kongu Engineering College, Erode, Tamil Nadu · 2016–2021</div></div>
+<div class="row"><h3>Courses</h3><div><ul class="certifications">
+  <li>Generative and Agentic AI Course · SkillzRevo Solutions Private Limited</li>
+  <li>Python Programming</li>
+  <li>Introduction to Microsoft Power BI</li>
+  <li>Power BI Crash Course</li>
+</ul></div></div>
+</section></main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="label">05 / Contact</div>
+        <h2>Let’s talk.</h2>
+        <p>I’m available immediately for PHP development and technical project coordination roles across India.</p>
+        <a class="email" href="mailto:kprakshai@gmail.com">kprakshai@gmail.com</a>
+        <div class="actions">
+          <a href="https://github.com/AkshaiKumaar" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/akshai-kumaar-kpr-3b567420a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="Akshai-Kumaar-KPR.pdf?v=3bc303716cca" download="AKSHAI_KUMAAR_RESUME.pdf">Download Resume</a>
+        </div>
+        <div class="location">Erode, Tamil Nadu, India · IST (UTC+5:30)</div>
+      </div>
+      <form id="enquiry" action="https://formsubmit.co/cf2cad293cbd43e2b02ccf9806001504" method="post">
+        <input type="hidden" name="_subject" value="New portfolio enquiry">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Full name<input name="name" autocomplete="name" required maxlength="100" pattern=".*\S.*" title="Enter your name"></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        <label>Contact number <span>(optional)</span><input type="tel" name="phone" autocomplete="tel" maxlength="25" pattern="[+0-9\s\(\).\-]{7,25}" title="Enter a phone number including the area or country code"></label>
+        <label>Subject <span>(optional)</span><input name="subject" maxlength="120"></label>
+        <label class="wide">Message<textarea name="message" required maxlength="4000" rows="5" placeholder="What would you like to discuss?"></textarea></label>
+        <div class="wide send"><button class="primary" type="submit">Send message</button><small>Via <a href="https://formsubmit.co/privacy.pdf">FormSubmit</a></small></div>
+        <div class="wide" id="draft" hidden><a href="mailto:kprakshai@gmail.com">Open this message in your email app</a></div>
+        <div class="wide" id="result" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+    <div class="footline"><span>© <span id="year">2026</span> Akshai Kumaar KPR. All rights reserved.</span><a href="#home">Back to top</a></div>
+  </div>
+</footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear()
+const form = document.querySelector('#enquiry')
+const result = document.querySelector('#result')
+const submitButton = form.querySelector('button')
+const phone = form.elements.phone
+const message = form.elements.message
+function validateContact() {
+  phone.setCustomValidity(phone.value && phone.value.replace(/\D/g,'').length < 7 ? 'Enter at least seven digits or leave this blank.' : '')
+  message.setCustomValidity(message.value.trim() ? '' : 'Please enter a message.')
+}
+const draft = document.querySelector('#draft')
+function updateDraft() {
+  const data = new FormData(form)
+  const body = [data.get('message'), '', data.get('name'), data.get('email'), data.get('phone')].join('\n')
+  draft.querySelector('a').href = 'mailto:kprakshai@gmail.com?' + new URLSearchParams({
+    subject:data.get('subject') || 'Portfolio enquiry', body
+  }).toString().replace(/\+/g, '%20')
+  draft.hidden = !message.value.trim()
+}
+form.addEventListener('input', () => {
+  validateContact()
+  updateDraft()
+  if (!submitButton.disabled) result.textContent = ''
+})
+form.addEventListener('submit', async event => {
+  if (location.protocol === 'file:' || location.protocol === 'http:') {
+    event.preventDefault()
+    updateDraft()
+    result.textContent = 'Local preview only. Use the email link above or the live portfolio to send.'
+    return
+  }
+  event.preventDefault()
+  if (submitButton.disabled) return
+  validateContact()
+  if (!form.reportValidity()) return
+  const data = new FormData(form)
+  if (data.get('_honey')) {
+    result.textContent = 'Unable to submit. Please email kprakshai@gmail.com directly.'
+    return
+  }
+  updateDraft()
+  const controller = new AbortController()
+  const notice = setTimeout(() => {
+    submitButton.textContent = 'Awaiting confirmation'
+    result.textContent = 'Confirmation can take about a minute. Please keep this tab open and avoid resending. You can still edit your draft.'
+  }, 3500)
+  const timer = setTimeout(() => controller.abort(), 95000)
+  submitButton.disabled = true
+  submitButton.textContent = 'Sending…'
+  result.textContent = 'Sending your message. Please keep this tab open.'
+  try {
+    const response = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+      method:'POST', headers:{Accept:'application/json'}, body:data, signal:controller.signal
+    })
+    const reply = await response.json()
+    if (/activat|confirm your email/i.test(reply.message || '')) {
+      result.textContent = 'Email forwarding is awaiting activation. Please use the email link above to send your message.'
+      return
+    }
+    if (!response.ok || String(reply.success) !== 'true') throw new Error()
+    const current = new FormData(form)
+    if ([...data].some(([key,value]) => current.get(key) !== value)) {
+      result.textContent = 'Your original message was submitted. Your later edits are still here.'
+    } else {
+      form.reset()
+      updateDraft()
+      result.textContent = 'Thanks! Your message was submitted. I’ll reply by email.'
+    }
+  } catch {
+    result.textContent = 'No confirmation received. Your message may still arrive. Your draft is saved on this page if you need to email me directly.'
+  } finally {
+    clearTimeout(notice)
+    clearTimeout(timer)
+    submitButton.textContent = 'Send message'
+    submitButton.disabled = false
+  }
+})
+</script>
+
+<script>
+const work = document.querySelector('#work')
+const projects = [...work.querySelectorAll('article')]
+const picker = document.createElement('div')
+picker.className = 'picker'
+picker.setAttribute('role','group')
+picker.setAttribute('aria-label','Select a project')
+const showcase = document.createElement('div')
+showcase.className = 'showcase'
+const panel = document.createElement('div')
+panel.setAttribute('aria-live','polite')
+panel.id = 'project-details'
+showcase.append(picker,panel)
+work.append(showcase)
+const icons = [
+  'M8 5H5v16h14V5h-3 M9 3h6v4H9z M8 14l3 3 5-6',
+  'M3 7l9-5 9 5v10l-9 5-9-5z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5',
+  'M14 2L4 14h7l-1 8 10-12h-7z',
+  'M15 7a3.5 3.5 0 1 1-7 0 3.5 3.5 0 1 1 7 0 M5 20v-1a6.5 5 0 0 1 13 0v1 M18 5q5 3 0 6 M20 15q2 1 2 4',
+  'M4 3h16v18H4z M8 8h8 M8 12h8 M8 16h4',
+  'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z'
+]
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+let selected = -1
+let transition = []
+function stopTransition(){
+  for (const animation of transition) animation.cancel()
+  transition = []
+}
+reducedMotion.addEventListener('change',stopTransition)
+const compactNames = ['Invoicing','Inventory','Utilities','HRMS','ERP modules','Leap Admin']
+const buttons = projects.map((article,i) => {
+  const button = document.createElement('button')
+  button.innerHTML = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+icons[i]+'"/></svg>'
+  const title = article.querySelector('h3').textContent
+  button.setAttribute('aria-label', compactNames[i] === title ? title : compactNames[i]+' — '+title)
+  for (const [type,name] of [['full', title], ['compact',compactNames[i]]]) {
+    const label = document.createElement('span')
+    label.className = type
+    label.textContent = name
+    button.append(label)
+  }
+  const count = document.createElement('div')
+  count.className = 'project-count'
+  count.textContent = String(i+1).padStart(2,'0')+' / '+String(projects.length).padStart(2,'0')
+  article.prepend(count)
+  button.setAttribute('aria-controls',panel.id)
+  picker.append(button)
+  panel.append(article)
+  article.inert = i !== 0
+  button.onclick = () => selectProject(i)
+  return button
+})
+function selectProject(index){
+  if (index === selected) return
+  const previous = selected
+  const oldHeight = panel.getBoundingClientRect().height
+  stopTransition()
+  selected = index
+  projects.forEach((project,i)=>{
+    project.inert = i !== index
+    buttons[i].setAttribute('aria-pressed',i === index)
+  })
+  if (previous < 0 || reducedMotion.matches) return
+  const next = projects[index]
+  const newHeight = panel.getBoundingClientRect().height
+  const timing = {duration:340, easing:'cubic-bezier(.22,.72,.18,1)'}
+  if (Math.abs(newHeight - oldHeight) > 1) {
+    transition.push(panel.animate([
+      {height:oldHeight+'px'}, {height:newHeight+'px'}
+    ],timing))
+  }
+  // Keep the outgoing card opaque behind the incoming surface until it is covered.
+  const direction = index > previous ? 1 : -1
+  const axis = matchMedia('(max-width:760px)').matches ? 'X' : 'Y'
+  const shift = amount => 'translate'+axis+'('+direction*amount+'%)'
+  transition.push(
+    projects[previous].animate([
+      {visibility:'visible',transform:shift(0)},
+      {visibility:'visible',transform:shift(-14)}
+    ],timing),
+    next.animate([
+      {transform:shift(100),boxShadow:'0 0 26px #251e6226'},
+      {transform:shift(0),boxShadow:'0 0 0 transparent'}
+    ],timing)
+  )
+}
+selectProject(0)
+const themeButton = document.querySelector('#theme')
+const root = document.documentElement
+function updateThemeLabel() {
+  const next = root.dataset.theme === 'light' ? 'dark' : 'light'
+  themeButton.title = 'Switch to ' + next + ' mode'
+  themeButton.setAttribute('aria-label', themeButton.title)
+}
+updateThemeLabel()
+themeButton.onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'
+  try { localStorage.setItem('portfolio-theme', root.dataset.theme) } catch {}
+  updateThemeLabel()
+}
+const menu=document.querySelector('#menu'),links=document.querySelector('#links')
+function toggle(open){links.classList.toggle('open',open);menu.setAttribute('aria-expanded',open);menu.textContent=open?'Close':'Menu'}
+menu.onclick=()=>toggle(!links.classList.contains('open'))
+document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open')){toggle(false);menu.focus()}})
+</script><script src="motion.js?v=sidenav1"></script></body></html>

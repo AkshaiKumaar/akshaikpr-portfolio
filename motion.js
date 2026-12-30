@@ -5,6 +5,23 @@
   const portrait = document.querySelector('.portrait')
   const sections = Array.from(document.querySelectorAll('#links a'), link =>
     ({link, section:document.querySelector(link.hash)}))
+  // Keep both side menus in the same order as the header.
+  for (const side of ['left','right']) {
+    const rail = document.createElement('nav')
+    rail.className = 'section-rail ' + side
+    rail.setAttribute('aria-label', 'Page sections (' + side + ')')
+    for (const item of sections) {
+      const marker = document.createElement('a')
+      marker.href = item.link.hash
+      const label = document.createElement('span')
+      label.textContent = item.link.textContent
+      marker.append(label)
+      rail.append(marker)
+      item[side] = marker
+    }
+    header.after(rail)
+  }
+  let active
   let frame = 0
   function draw() {
     frame = 0
@@ -12,9 +29,15 @@
     const y = Math.max(0,Math.min(scrollY,max))
     let current = sections.filter(({section})=>section.getBoundingClientRect().top <= innerHeight*.36).pop()
     if (y >= max-2) current = sections[sections.length-1]
-    for (const item of sections) {
-      if (item === current) item.link.setAttribute('aria-current','location')
-      else item.link.removeAttribute('aria-current')
+    if (current !== active) {
+      for (const item of [active,current]) {
+        if (!item) continue
+        for (const link of [item.link,item.left,item.right]) {
+          if (item === current) link.setAttribute('aria-current','location')
+          else link.removeAttribute('aria-current')
+        }
+      }
+      active = current
     }
     header.classList.toggle('scrolled', y>16)
     progress.style.transform = 'scaleX('+y/max+')'
